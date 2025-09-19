@@ -4,7 +4,7 @@ spring:
   application:
     name: "MS_Reportes"
   profiles:
-    active: local
+    active: "local"
   security:
     user:
       name: "admin"
@@ -18,7 +18,10 @@ security:
     expiration: 3600
 aws:
   dynamodb:
-    endpoint: "http://localhost:8000"
+    endpoint: "${AWS_DYNAMODB_ENDPOINT}"
+  region: "${AWS_REGION}"
+  secretKeyId: "${AWS_ACCESS_KEY_ID}"
+  secretAccessId: "${AWS_SECRET_ACCESS_KEY}"
 management:
   endpoints:
     web:
@@ -32,9 +35,9 @@ cors:
   allowed-origins: "http://localhost:4200,http://localhost:8080"
 entrypoint:
   sqs:
-    region: "us-east-1"
-    endpoint: ""
-    queueUrl: "https://sqs.us-east-1.amazonaws.com/068882398128/loan-report-dynamoBD"
+    region: "${AWS_REGION}"
+    endpoint: "https://sqs.us-east-1.amazonaws.com"
+    queueUrl: "${SQS_ENDPOINT_REPORTES}"
     waitTimeSeconds: 20
     maxNumberOfMessages: 10
     visibilityTimeoutSeconds: 10

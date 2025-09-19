@@ -25,7 +25,19 @@ class DynamoDBConfigTest {
     void testAmazonDynamoDB() {
 
         DynamoDbAsyncClient result = dynamoDBConfig.amazonDynamoDB(
+                "http://aws.dynamo.test",
+                "region",
                 publisher);
+
+        assertNotNull(result);
+    }
+
+    @Test
+    void testAmazonDynamoDBAsync() {
+
+        DynamoDbAsyncClient result = dynamoDBConfig.amazonDynamoDBAsync(
+                publisher,
+                "region");
 
         assertNotNull(result);
     }
