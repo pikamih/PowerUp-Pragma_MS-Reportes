@@ -31,6 +31,7 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/webjars/**"
                         ).permitAll()
+                        .pathMatchers("/actuator/health").permitAll()
                         // endpoints de solicitudes
                         .pathMatchers(HttpMethod.GET, "/api/v1/reports").hasAnyRole("ADMIN")
                         // cualquier otra ruta requiere autenticación

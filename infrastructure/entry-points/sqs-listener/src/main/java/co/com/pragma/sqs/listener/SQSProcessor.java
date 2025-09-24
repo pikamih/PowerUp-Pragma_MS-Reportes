@@ -35,7 +35,6 @@ public class SQSProcessor implements Function<Message, Mono<Void>> {
             return reportUseCase.getReport()
                     .defaultIfEmpty(new Report("GLOBAL", 0, BigDecimal.ZERO, Instant.now()))
                     .flatMap(report -> {
-                        // Evitamos NPE usando valores por defecto
                         long prestamos = report.getTotalPrestamosAprobados();
 
                         BigDecimal monto = report.getMontoTotalPrestado() != null

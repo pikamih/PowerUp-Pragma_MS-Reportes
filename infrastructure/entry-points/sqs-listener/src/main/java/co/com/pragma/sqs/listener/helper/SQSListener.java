@@ -27,16 +27,26 @@ public class SQSListener {
 
     public SQSListener start() {
         this.operation = "MessageFrom:" + properties.queueUrl();
-        ExecutorService service = Executors.newFixedThreadPool(properties.numberOfThreads());
-        Flux<Void> flow = listenRetryRepeat().publishOn(Schedulers.fromExecutorService(service));
-        for (var i = 0; i < properties.numberOfThreads(); i++) {
-            flow.subscribe();
-        }
+
+        var scheduler = Schedulers.fromExecutorService(
+                Executors.newFixedThreadPool(properties.numberOfThreads())
+        );
+
+        listenRetryRepeat()
+                .flatMap(message -> processor.apply(message)
+                        .then(confirm(message)), properties.numberOfThreads())
+                .subscribeOn(scheduler)
+                .subscribe(
+                        null,
+                        e -> log.error("Error global en SQSListener", e)
+                );
+
         return this;
     }
 
-    private Flux<Void> listenRetryRepeat() {
-        return listen()
+    private Flux<Message> listenRetryRepeat() {
+        return getMessages()
+                .doOnNext(message -> log.debug("Mensaje recibido: {}", message.messageId()))
                 .doOnError(e -> log.error("Error listening sqs queue", e))
                 .repeat();
     }
@@ -62,10 +72,7 @@ public class SQSListener {
 
     private Flux<Message> getMessages() {
         return Mono.fromCallable(this::getReceiveMessageRequest)
-                .flatMap(request -> {
-                    CompletableFuture<ReceiveMessageResponse> future = client.receiveMessage(request);
-                    return future != null ? Mono.fromFuture(future) : Mono.empty();
-                })
+                .flatMap(request -> Mono.fromFuture(client.receiveMessage(request)))
                 .doOnNext(response -> log.debug("{} received messages from sqs", response.messages().size()))
                 .flatMapMany(response -> Flux.fromIterable(response.messages()));
     }

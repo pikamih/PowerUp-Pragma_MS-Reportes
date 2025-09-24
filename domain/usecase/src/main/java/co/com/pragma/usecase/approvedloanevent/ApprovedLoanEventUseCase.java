@@ -1,7 +1,6 @@
 package co.com.pragma.usecase.approvedloanevent;
 
 import co.com.pragma.model.approvedloanevent.ApprovedLoanEvent;
-import co.com.pragma.model.approvedloanevent.gateways.ApprovedLoanEventRepository;
 import co.com.pragma.model.report.Report;
 import co.com.pragma.model.report.gateways.ReportRepository;
 import lombok.RequiredArgsConstructor;

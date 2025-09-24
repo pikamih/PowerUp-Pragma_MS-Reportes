@@ -30,7 +30,7 @@ public class DynamoDBReportAdapter
     @Override
     public Mono<Report> getReport() {
         log.info("Consultando reporte global en DynamoDB...");
-        // usas la clave fija "REPORT_GLOBAL"
+        // usas la clave fija "GLOBAL"
         return this.getById("GLOBAL");
     }
 

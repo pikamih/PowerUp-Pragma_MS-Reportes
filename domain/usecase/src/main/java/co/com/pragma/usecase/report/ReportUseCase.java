@@ -15,7 +15,7 @@ public class ReportUseCase {
     }
 
     public Mono<Report> saveReport(Report report) {
-        return reportRepository.saveReport(report); // este método debe existir en tu adapter
+        return reportRepository.saveReport(report);
     }
 }
 

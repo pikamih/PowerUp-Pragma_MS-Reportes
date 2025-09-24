@@ -1,10 +1,10 @@
 server:
-  port: 8082
+  port: 8080
 spring:
   application:
     name: "MS_Reportes"
   profiles:
-    active: "local"
+    active: "devpika"
   security:
     user:
       name: "admin"
@@ -13,15 +13,13 @@ spring:
     allow-bean-definition-overriding: true
 security:
   jwt:
-    private-key-path: "${JWT_PRAGMA_PRIVATE_KEY_PATH}"
-    public-key-path: "${JWT_PRAGMA_PUBLIC_KEY_PATH}"
+    private-key-path: ${JWT_PRAGMA_PRIVATE_KEY}
+    public-key-path: ${JWT_PRAGMA_PUBLIC_KEY}
     expiration: 3600
 aws:
   dynamodb:
     endpoint: "${AWS_DYNAMODB_ENDPOINT}"
   region: "${AWS_REGION}"
-  secretKeyId: "${AWS_ACCESS_KEY_ID}"
-  secretAccessId: "${AWS_SECRET_ACCESS_KEY}"
 management:
   endpoints:
     web:

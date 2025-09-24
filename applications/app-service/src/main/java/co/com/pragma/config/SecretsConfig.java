@@ -11,10 +11,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class SecretsConfig {
 
-  /*
-    Use GenericManagerAsync bean in your reactive pipe.
-    connector.getSecret("mySecretName", SecretModel.class).map(...);
-  */
 
   @Bean
   public GenericManagerAsync getSecretManager(@Value("${aws.region}") String region) {
@@ -24,8 +20,8 @@ public class SecretsConfig {
   private AWSSecretsManagerConfig getConfig(String region) {
     return AWSSecretsManagerConfig.builder()
       .region(Region.of(region))
-      .cacheSize(5) // TODO Set cache size
-      .cacheSeconds(3600) // TODO Set cache seconds
+      .cacheSize(5)
+      .cacheSeconds(3600)
       .build();
   }
 }
